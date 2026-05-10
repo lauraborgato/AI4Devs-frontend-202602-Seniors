@@ -3,6 +3,21 @@ import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
 
 async function main() {
+  // Idempotent wipe so the seed can be re-run without unique-constraint failures.
+  // Deletes are ordered child → parent to satisfy foreign-key constraints.
+  await prisma.interview.deleteMany();
+  await prisma.application.deleteMany();
+  await prisma.education.deleteMany();
+  await prisma.workExperience.deleteMany();
+  await prisma.resume.deleteMany();
+  await prisma.candidate.deleteMany();
+  await prisma.position.deleteMany();
+  await prisma.interviewStep.deleteMany();
+  await prisma.interviewFlow.deleteMany();
+  await prisma.interviewType.deleteMany();
+  await prisma.employee.deleteMany();
+  await prisma.company.deleteMany();
+
   // Create Companies
   const company1 = await prisma.company.create({
     data: {
@@ -50,7 +65,7 @@ async function main() {
     data: {
       title: 'Data Scientist',
       description: 'Analyze and interpret complex data.',
-      status: 'Open',
+      status: 'Filled',
       isVisible: true,
       location: 'Remote',
       jobDescription: 'Data analysis and machine learning',
@@ -64,7 +79,29 @@ async function main() {
       requirements: 'Master degree in Data Science or related field, proficiency in Python and R',
       responsibilities: 'Analyze data sets to derive business insights and develop predictive models.',
       companyDescription: 'LTI is a leading HR solutions provider.',
-      applicationDeadline: new Date('2024-12-31')
+      applicationDeadline: new Date('2024-11-15')
+    },
+  });
+
+  const position3 = await prisma.position.create({
+    data: {
+      title: 'Product Manager',
+      description: 'Own the recruitment-platform roadmap.',
+      status: 'Draft',
+      isVisible: false,
+      location: 'Barcelona',
+      jobDescription: 'Product manager driving the recruitment-platform vision and prioritisation.',
+      companyId: company1.id,
+      interviewFlowId: interviewFlow1.id,
+      salaryMin: 70000,
+      salaryMax: 100000,
+      employmentType: 'Full-time',
+      benefits: 'Health insurance, 401k, Paid time off',
+      contactInfo: 'hr@lti.com',
+      requirements: '5+ years of product management experience, ideally in HR tech.',
+      responsibilities: 'Define and execute the product strategy in partnership with engineering and design.',
+      companyDescription: 'LTI is a leading HR solutions provider.',
+      applicationDeadline: new Date('2024-07-31')
     },
   });
 
@@ -237,7 +274,7 @@ async function main() {
       interviewFlowId: interviewFlow1.id,
       interviewTypeId: interviewType3.id,
       name: 'Manager Interview',
-      orderIndex: 2,
+      orderIndex: 3,
     },
   });
 

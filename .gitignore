@@ -26,3 +26,6 @@ yarn-error.log*
 .vscode
 
 # .env
+
+.claude/skills/init-project-context-workspace/*
+.claude/skills/*/evals/*
